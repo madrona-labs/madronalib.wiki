@@ -4,15 +4,33 @@ Right now, madronalib is not well documented, aside from the code iteself. Still
 
 All of the Madrona Labs plugins have been built on madronalib. Some major changes are planned for a 2.0 release, which I plan to be the foundation for an open audio appliance in the future.
 
-Requirements
-----------
-
-Compiling madronalib currently requires a Mac OS or Windows system with a C++11 compiler. 
-
 Highlights
 ----------
 
- - dynamic DSP graph creation with a friendly, C++-like syntax. See MLProcNoise for a simple example.
- - a fast symbol table implementation that makes 
+ - dynamic DSP graph creation with a friendly syntax for writing new nodes in C++. Modules register themselves at static initialization time, so no global registry is needed. See MLProcNoise for a simple example.
+ - a fast symbol table implementation that makes it easy to bind to scripting languages and write readable DSP code.
  - a cross-platform toolkit for making resizable UIs. 
+
+Requirements
+----------
+
+Compiling madronalib currently requires a Mac OS or Windows system with a C++11 compiler. The following libraries will also be needed:
+
+on Windows and MacOS:
+JUCE https://github.com/julianstorer/JUCE
+
+on Mac OS:
+oscpack https://code.google.com/p/oscpack/downloads/list
+osctools https://github.com/tap/osctools
+
+getting juce:
+I have not forked JUCE. I try to use a recent, unmodified version but not always the latest tip. Currently this JUCE version is commit 9a1171a7ef8cb544df5103101e7ee558323bb80a, so to get it:
+git clone https://github.com/julianstorer/JUCE.git juce
+git reset --hard 9a1171a7ef8cb544df5103101e7ee558323bb80a
+
+getting oscpack:
+download from https://code.google.com/p/oscpack/downloads/list
+
+getting osctools:
+git clone https://github.com/tap/osctools.git osctools
 
